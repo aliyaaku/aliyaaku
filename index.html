@@ -65,19 +65,22 @@
     }
 
     button {
-      padding: 12px 25px;
+      /* Ukuran dipatok pasti biar rapi dan nggak berubah */
+      width: 110px;
+      height: 45px;
       font-size: 1rem;
       font-weight: bold;
       border: none;
       border-radius: 25px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      z-index: 10;
     }
 
     #btn-ya {
       background-color: #ff4d6d;
       color: white;
       box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+      transition: transform 0.2s ease, background-color 0.2s;
     }
 
     #btn-ya:hover {
@@ -88,8 +91,7 @@
     #btn-tidak {
       background-color: #cccccc;
       color: #333;
-      position: absolute;
-      right: 40px;
+      /* Transisi posisi dihilangkan supaya pas kabur nggak ada efek melar */
     }
 
     #card-maaf {
@@ -101,7 +103,6 @@
 
   <!-- CARD 1: PERTANYAAN -->
   <div class="card" id="card-tanya">
-    <!-- Panggil file gambar lokal yang lu upload -->
     <img src="sedih.gif" alt="Kucing Memelas" class="meme-img" onerror="this.onerror=null; this.src='https://media.tenor.com/cgT_cOas-L8AAAAj/crying-cat.gif';">
     
     <h2>Kamu mau maafin aku kan, sayang? 🥺❤️</h2>
@@ -114,15 +115,15 @@
 
   <!-- CARD 2: HASIL -->
   <div class="card" id="card-maaf">
-    <!-- Panggil file gambar lokal yang lu upload -->
-   <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Kucing Seneng" class="meme-img">
-
+    <img src="seneng.gif" alt="Kucing Seneng" class="meme-img" onerror="this.onerror=null; this.src='https://media.tenor.com/9aJ688C8T3MAAAAj/cat-kiss.gif';">
+    
     <h2>Aku tau kamu baik hatiii</h2>
     <h2>Makasih Banyak Sayang Uda Maafin Aku! 🥰✨</h2>
     <p>Aku tau aku salah karna kurang ngertiin kamu disaat kaya gini. Kamulagi pusing, cape juga ehhh akunya malah nuntut kamu lebih padahal kamu udah berusaha banget buat aku</p>
     <p>Aku minta maaf yaa sayangku udaa bikin kamu kesel, bete sama ga mood, udaah yaa sayang jangan berantem lagi kitaa maapin nyaakkk</p>
     <p>Janji deh nggak bakal diulangin lagi! I love you so much! 💖💐</p>
-    <p>Semangat KKN nya Cantiknya akuuuuu💖</p>
+    <p>Semangat KKN nya Cantiknya akuuuuu💖🥰</p>
+
   </div>
 
   <script>
@@ -131,11 +132,22 @@
     const cardMaaf = document.getElementById('card-maaf');
 
     function kabur() {
-      const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth - 40);
-      const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight - 40);
+      // Ambil ukuran fix tombol
+      const btnWidth = btnTidak.offsetWidth;
+      const btnHeight = btnTidak.offsetHeight;
+
+      // Hitung posisi acak di dalam layar (dikurangin ukuran tombol biar nggak keluar layar)
+      const x = Math.random() * (window.innerWidth - btnWidth - 20);
+      const y = Math.random() * (window.innerHeight - btnHeight - 20);
+
+      // Kunci ukurannya biar tetap sama pas ganti posisi
+      btnTidak.style.width = `${btnWidth}px`;
+      btnTidak.style.height = `${btnHeight}px`;
+      
+      // Ubah posisi jadi fixed biar bebas gerak
       btnTidak.style.position = 'fixed';
-      btnTidak.style.left = `${x}px`;
-      btnTidak.style.top = `${y}px`;
+      btnTidak.style.left = `${Math.max(10, x)}px`;
+      btnTidak.style.top = `${Math.max(10, y)}px`;
     }
 
     function terimaMaaf() {
