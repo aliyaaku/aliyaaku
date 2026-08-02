@@ -89,10 +89,9 @@
       background-color: #cccccc;
       color: #333;
       position: absolute;
-      right: 40px; /* Posisi awal */
+      right: 40px;
     }
 
-    /* Sembunyikan card kedua di awal */
     #card-maaf {
       display: none;
     }
@@ -100,10 +99,10 @@
 </head>
 <body>
 
-  <!-- CARD 1: PERTANYAAN (Meme Kucing BARU) -->
+  <!-- CARD 1: PERTANYAAN -->
   <div class="card" id="card-tanya">
-    <!-- Meme kucing memelas yang baru (semoga stabil) -->
-    <img src="https://media.giphy.com/media/3o7WI5m8M9j5J0wDq0/giphy.gif" alt="Kucing Memelas Banget" class="meme-img">
+    <!-- Panggil file gambar lokal yang lu upload -->
+    <img src="sedih.gif" alt="Kucing Memelas" class="meme-img" onerror="this.onerror=null; this.src='https://media.tenor.com/cgT_cOas-L8AAAAj/crying-cat.gif';">
     
     <h2>Kamu mau maafin aku kan, sayang? 🥺❤️</h2>
     
@@ -113,10 +112,10 @@
     </div>
   </div>
 
-  <!-- CARD 2: HASIL SETELAH DIKLIK IYA (Tetap Pakai GIF yang Lama) -->
+  <!-- CARD 2: HASIL -->
   <div class="card" id="card-maaf">
-    <!-- Meme kucing seneng / peluk -->
-    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Kucing Seneng" class="meme-img">
+    <!-- Panggil file gambar lokal yang lu upload -->
+    <img src="seneng.gif" alt="Kucing Seneng" class="meme-img" onerror="this.onerror=null; this.src='https://media.tenor.com/9aJ688C8T3MAAAAj/cat-kiss.gif';">
     
     <h2>Makasih Banyak Sayang! 🥰✨</h2>
     <p>Aku minta maaf ya kalau udah bikin kamu kesel/ngambek. Janji deh nggak bakal diulangin lagi! I love you so much! 💖💐</p>
@@ -127,19 +126,14 @@
     const cardTanya = document.getElementById('card-tanya');
     const cardMaaf = document.getElementById('card-maaf');
 
-    // Fungsi bikin tombol Tidak kabur pas di-hover atau di-tap (di HP)
     function kabur() {
-      // Dapatkan ukuran jendela browser
       const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth - 40);
       const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight - 40);
-
-      // Ubah posisi tombol jadi fixed biar bisa lari ke mana aja di layar
       btnTidak.style.position = 'fixed';
       btnTidak.style.left = `${x}px`;
       btnTidak.style.top = `${y}px`;
     }
 
-    // Fungsi kalau tombol Iya diklik
     function terimaMaaf() {
       cardTanya.style.display = 'none';
       cardMaaf.style.display = 'block';
